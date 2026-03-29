@@ -13,7 +13,7 @@ header:
     - label: "View Blog"
       url: "/blog/"
   caption: "Photo credit: [**Unsplash**](https://unsplash.com/photos/a-group-of-trees-covered-in-snow-on-a-cloudy-day-ur3pxr-6CmA)"
-excerpt: "<h2 id=\"header\">I am a <span class=\"typewrite\" data-period=\"1000\" data-type='[ \"Student\", \"Programmer\", \"Maker\", \"Adventurer\" ]'><span class=\"wrap\"></span></span>.</h2>"
+excerpt: "<h2 id=\"header\">I am a <span class=\"typewrite\" data-period=\"1000\" data-type='[ \"Engineer\", \"Programmer\", \"Maker\", \"Adventurer\" ]'><span class=\"wrap\"></span></span>.</h2>"
 feature_row:
   - image_path: https://i.ibb.co/HDHG0M8m/image.png
     alt: "MCP math tool inside OpenWebUI"
@@ -48,9 +48,9 @@ feature_row:
   <figcaption>Photo taken in 2019.</figcaption>
 </figure> 
 
-Welcome! I am a student at the [University of Massachusetts Amherst](https://www.umass.edu/) pursuing a Master's Degree in Computer Science from the [Manning College of Information and Computer Sciences](https://www.cics.umass.edu/). My interests include machine learning, networking, cybersecurity, and software engineering. I received my Bachelor's Degree in Computer Science from [UMass Amherst](https://www.umass.edu/) in 2024, where I also worked as an undergraduate course assistant (UCA) for [CICS 256: Make: A Hands-on Introduction to Physical Computing](https://sites.google.com/view/cics256/home) as well as [CS377: Operating Systems](https://github.com/umass-cs-377/377-F22).
+I am a Founding Data Platform Engineer at [Maven Bio](https://www.mavenbio.com/), a biopharma business intelligence platform. I build AI agents that research and transform unstructured data from various sources into structured, queryable formats for users and other AI agents. Previously, I received my Master's and Bachelor's degrees in Computer Science from the [University of Massachusetts Amherst](https://www.umass.edu/), [Manning College of Information and Computer Sciences](https://www.cics.umass.edu/).
 
-In my free time, I like to workout, cook, or binge-watch TV shows (currently watching [Attack on Titan](https://en.wikipedia.org/wiki/Attack_on_Titan)). I also enjoy working on random projects, such as hosting a home-server on a laptop ([more info here](/blog/gserve/)) and creating a movie recommendation system for [Jellyfin](https://jellyfin.org/) ([more info here](/blog/jellyrec/)).
+Outside of work, I like to workout, cook, hike, and binge-watch TV shows. I also enjoy working on side projects, such as hosting a home-server on a laptop ([more info here](/blog/gserve/)) and creating a movie recommendation system for [Jellyfin](https://jellyfin.org/) ([more info here](/blog/jellyrec/)).
 
 Checkout my [resume](/assets/files/resume.pdf) for more information about me.
 
