@@ -40,6 +40,11 @@ paginate: 5 # amount of posts to show
 paginate_path: /blog/page:num
 timezone: America/New_York
 
+collections:
+  portfolio:
+    output: true
+    permalink: /:collection/:path/
+
 include:
   - _pages
 
@@ -132,6 +137,14 @@ defaults:
     values:
       layout: single
       author_profile: true
+  # _portfolio
+  - scope:
+      path: "_portfolio"
+      type: portfolio
+    values:
+      layout: single
+      author_profile: true
+      share: true
 
 category_archive:
   type: liquid
