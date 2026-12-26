@@ -1,27 +1,35 @@
-# Minimal Mistakes remote theme starter
+# gzuo.me
 
-Click [**Use this template**](https://github.com/mmistakes/mm-github-pages-starter/generate) button above for the quickest method of getting started with the [Minimal Mistakes Jekyll theme](https://github.com/mmistakes/minimal-mistakes).
+My personal site, built with Jekyll. GitHub Pages builds and publishes it from `master`, so there is nothing to deploy by hand.
 
-Contains basic configuration to get you a site with:
+## Run it locally
 
-- Sample posts.
-- Sample top navigation.
-- Sample author sidebar with social links.
-- Sample footer links.
-- Paginated home page.
-- Archive pages for posts grouped by year, category, and tag.
-- Sample about page.
-- Sample 404 page.
-- Site wide search.
+You need Ruby 3.4. The version of Jekyll that GitHub Pages uses does not run on Ruby 4 yet.
 
-Replace sample content with your own and [configure as necessary](https://mmistakes.github.io/minimal-mistakes/docs/configuration/).
+```bash
+brew install ruby@3.4
+./start
+```
 
+Then open http://localhost:4000. The page reloads when you save a file.
+
+## Add a post
+
+Create `_posts/YYYY-MM-DD-some-title.md`. Its address becomes `/blog/some-title/`.
+
+```yaml
 ---
+title: Some title
+description: One sentence. It appears in post lists, search results and link previews.
+date: 2026-12-26
+categories: [blog]
+tags: [AI]
+toc: true # leave out for short posts
+---
+```
 
-## Troubleshooting
+Put images in `assets/images/some-title/`. A line of `*italic text*` right under an image becomes its caption.
 
-If you have a question about using Jekyll, start a discussion on the [Jekyll Forum](https://talk.jekyllrb.com/) or [StackOverflow](https://stackoverflow.com/questions/tagged/jekyll). Other resources:
+## Add a project
 
-- [Ruby 101](https://jekyllrb.com/docs/ruby-101/)
-- [Setting up a Jekyll site with GitHub Pages](https://jekyllrb.com/docs/github-pages/)
-- [Configuring GitHub Metadata](https://github.com/jekyll/github-metadata/blob/master/docs/configuration.md#configuration) to work properly when developing locally and avoid `No GitHub API authentication could be found. Some fields may be missing or have incorrect data.` warnings.
+Copy a file in `_portfolio/` and change its fields. `order` sets its position, and the home page shows the first four.

@@ -1,0 +1,7 @@
+{%- assign key = include.id | default: 'gallery' -%}
+<figure class="gallery{% if include.layout %} {{ include.layout }}{% endif %}">
+  {%- for shot in page[key] -%}
+  <a href="{{ shot.src }}"><img src="{{ shot.src }}" alt="{{ shot.alt }}"></a>
+  {%- endfor -%}
+  <figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+</figure>

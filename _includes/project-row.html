@@ -1,0 +1,9 @@
+{%- assign heading = include.heading | default: 'h3' -%}
+<article class="project-row">
+  <img src="{{ include.project.thumbnail }}" alt="" loading="lazy">
+  <div>
+    <{{ heading }}><a href="{{ include.project.url }}">{{ include.project.title }}</a></{{ heading }}>
+    <p>{{ include.project.description | smartify }}</p>
+    <p class="stack">{{ include.project.stack | join: ', ' }}</p>
+  </div>
+</article>

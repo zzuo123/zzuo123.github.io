@@ -1,9 +1,8 @@
 ---
 title: 'JellyRec - A Jellyfin Movie/Show Recommender'
 date: 2024-7-8
+description: How a movie recommender for Jellyfin went from a 2024 idea to a Next.js app, with screenshots and setup steps.
 toc: true
-toc_sticky: true
-toc_label: "Table of Contents"
 categories:
   - blog 
 tags:
@@ -11,40 +10,26 @@ tags:
   - Docker
   - Express
 gallery1:
-  - url: https://i.ibb.co/6R7mpnbH/Screenshot-20251120-220033.png
-    image_path: https://i.ibb.co/6R7mpnbH/Screenshot-20251120-220033.png
-    title: "Login Page"
+  - src: /assets/images/jellyrec/login.webp
     alt: "JellyRec Login Page Allowing Signin with Jellyfin Credentials"
-  - url: https://i.ibb.co/YFdj9gNF/Screenshot-20251120-220108.png
-    image_path: https://i.ibb.co/YFdj9gNF/Screenshot-20251120-220108.png
-    title: "Favorites Tab"
+  - src: /assets/images/jellyrec/favorites.webp
     alt: "JellyRec Favorites Tab Showing User's Favorite Movies"
-  - url: https://i.ibb.co/Q3sfyh7p/Screenshot-20251120-220124.png
-    image_path: https://i.ibb.co/Q3sfyh7p/Screenshot-20251120-220124.png
-    title: "Recommendations Tab"
+  - src: /assets/images/jellyrec/recommendations.webp
     alt: "JellyRec Recommendations Tab Displaying Movie Suggestions"
-  - url: https://i.ibb.co/WNhggwqP/Screenshot-20251120-220441.png
-    image_path: https://i.ibb.co/WNhggwqP/Screenshot-20251120-220441.png
-    title: "Load More Movies Button in Recommendations Tab"
+  - src: /assets/images/jellyrec/load-more.webp
     alt: "JellyRec Load More Movies Button in Recommendations Tab"
-  - url: https://i.ibb.co/5hGT2X5h/Screenshot-20251120-220426.png
-    image_path: https://i.ibb.co/5hGT2X5h/Screenshot-20251120-220426.png
-    title: "Movie Details Modal"
+  - src: /assets/images/jellyrec/movie-details.webp
     alt: "JellyRec Movie Details Modal Showing Information about a Selected Movie"
 gallery2:
-  - url: https://i.ibb.co/Cs4vGmx/image.png
-    image_path: https://i.ibb.co/Cs4vGmx/image.png
-    title: "Login Page"
+  - src: /assets/images/jellyrec/2024-login.webp
     alt: "JellyRec Login Page Allowing Signin with Jellyfin Credentials"
-  - url: https://i.ibb.co/XWSGq3x/image.png
-    image_path: https://i.ibb.co/XWSGq3x/image.png
-    title: "Home Page"
+  - src: /assets/images/jellyrec/2024-home.webp
     alt: "JellyRec Home Page Displaying Favorited Recommended Movies"
 ---
 
 ## Project Idea :bulb:
 
-A movie recommendation system based on past viewing activities, similar to Netflix and YouTube. This feature currently doesn’t exist on Jellyfin, and Jellyfin only has access to movies on the user's device, instead of all the film out there. So we can connect the system to IMDB so we can recommend new films that the user can then purchase and rip to their device. 
+A movie recommendation system based on past viewing activities, similar to Netflix and YouTube. This feature currently doesn’t exist on Jellyfin, and Jellyfin only has access to movies on the user's device, instead of all the films out there. So we can connect the system to IMDB so we can recommend new films that the user can then purchase and rip to their device. 
 
 ## Progress :chart_with_upwards_trend:
 
@@ -108,7 +93,7 @@ Since my own jellyfin server is only for myself and a few family members, the tr
 
 [https://youtu.be/3ecNC-So0r4?si=juHM9mMa9Ag1scnc](https://youtu.be/3ecNC-So0r4?si=juHM9mMa9Ag1scnc)
 
-YouTube video with an example using the the MovieLen dataset (instrumental, checkout notebook)
+YouTube video with an example using the MovieLens dataset (instrumental, checkout notebook)
 
 [https://www.kaggle.com/datasets/grouplens/movielens-20m-dataset/data](https://www.kaggle.com/datasets/grouplens/movielens-20m-dataset/data)
 
@@ -151,7 +136,7 @@ To run the project, you first need to clone the Github Repository using the foll
 git clone https://github.com/zzuo123/jellyrec.git
 ```
 
-Then, navigate to the project directory and follow the following the instructions in the [README.md](https://github.com/zzuo123/jellyrec/blob/master/README.md) file to get started:
+Then, navigate to the project directory and follow the instructions in the [README.md](https://github.com/zzuo123/jellyrec/blob/master/README.md) file to get started:
 
 ```bash
 cd jellyrec/

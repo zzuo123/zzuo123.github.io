@@ -1,0 +1,15 @@
+{%- assign parts = include.html | split: '<h' -%}
+<details class="toc" open>
+  <summary>On this page</summary>
+  <ol>
+    {%- for part in parts offset: 1 -%}
+      {%- assign level = part | slice: 0 -%}
+      {%- if level == '2' or level == '3' -%}
+        {%- assign id = part | split: 'id="' | last | split: '"' | first -%}
+        {%- assign text = part | split: '</h' | first | prepend: '<h' | strip_html | strip -%}
+        <li class="level-{{ level }}"><a href="#{{ id }}">{{ text }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ol>
+</details>
+<script>if (matchMedia('(max-width: 860px)').matches) document.querySelector('.toc').open = false;</script>

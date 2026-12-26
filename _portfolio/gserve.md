@@ -1,25 +1,21 @@
 ---
-title: "GServe: My Personal Server"
-excerpt: "A repurposed HP Envy x360 laptop running a suite of self-hosted services on Docker and Debian."
-header:
-  teaser: https://www.trustedreviews.com/wp-content/uploads/sites/54/2023/11/trusted-reviews-hp-envy-x360-15-open.jpg
-tags:
-  - Server
-  - Debian
-  - Docker
-  - Networking
-  - Sysadmin
+title: GServe
+description: A laptop with a broken screen, turned into a home server that runs Debian and Docker.
+thumbnail: /assets/images/gserve/jellyfin-home.webp
+thumbnail_alt: The home page of the Jellyfin media server that runs on GServe
+period: Since May 2024
+context: Personal project
+stack: [Debian 12, Docker, Nginx Proxy Manager]
+links:
+  - label: Setup write-up
+    url: /blog/gserve/
+  - label: Security write-up
+    url: /blog/securing-server/
+order: 5
 ---
 
-GServe is my personal home server built from a gifted HP Envy x360 laptop with a broken screen. Running Debian 12 with Docker, it hosts a suite of self-hosted services including Jellyfin (media server), OpenWebUI (AI interface), Immich (photo management), Pi-hole (DNS/ad-blocking), and more.
+GServe is my home server. It's a gifted HP Envy x360 laptop with a broken screen, running Debian 12 without a display and hosting its services in Docker.
 
-## Highlights
-
-- **Hardware**: 12th Gen Intel i7-1255U, 16GB RAM, Iris Xe Graphics
-- **OS**: Debian 12 (Bookworm), headless
-- **Services**: Jellyfin, OpenWebUI, Immich, Pi-hole, Nginx Proxy Manager, WireGuard VPN, Uptime Kuma, and others
-- **Networking**: Static IP, reverse proxy with SSL, split DNS, VPN access from anywhere
-
-## Links
-
-- [Full Write-up](/blog/gserve/)
+- **Hardware:** a 12th Gen Intel i7-1255U with Iris Xe graphics and 16 GB of memory.
+- **Services:** Jellyfin for media, OpenWebUI for AI models, Immich for photos, Pi-hole for DNS and ad blocking, Uptime Kuma for monitoring, and others.
+- **Networking:** a static IP, a reverse proxy with SSL, split DNS, and WireGuard for access from anywhere.

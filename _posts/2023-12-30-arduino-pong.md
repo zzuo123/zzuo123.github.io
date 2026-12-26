@@ -1,9 +1,8 @@
 ---
 title: 'Creating a Simple Pong Game with Arduino'
 date: 2023-12-30
+description: Two-player Pong on an Arduino Nano and a color TFT screen, and how we got around its slow redraws.
 toc: true
-toc_sticky: true
-toc_label: "Table of Contents"
 categories:
   - projects
 tags:
@@ -13,27 +12,21 @@ tags:
   - Game
   - Hardware
 gallery:
-  - url: https://i.ibb.co/HHxYXcS/one.jpg
-    image_path: https://i.ibb.co/HHxYXcS/one.jpg
+  - src: /assets/images/arduino-pong/start.webp
     alt: "Game Start, ball is in the middle"
-    title: "Game Start, ball is in the middle"
-  - url: https://i.ibb.co/nrsHn1Z/two.jpg
-    image_path: https://i.ibb.co/nrsHn1Z/two.jpg
+  - src: /assets/images/arduino-pong/point-scored.webp
     alt: "Ball hits the right edge (not the paddle), score for left player"
-    title: "Ball hits the right edge (not the paddle), score for left player"
-  - url: https://i.ibb.co/gPTQ33s/three.jpg
-    image_path: https://i.ibb.co/gPTQ33s/three.jpg
+  - src: /assets/images/arduino-pong/scoreboard.webp
     alt: "Displaying the score"
-    title: "Displaying the score"
 ---
 ## :smile: Introduction
 
-This project is a simple pong game that is created with Arduino. The hardware consist of an Arduino Nano, an [Adafruit 3.5" 320x480 Color TFT Touchscreen Breakout](https://learn.adafruit.com/adafruit-3-5-color-320x480-tft-touchscreen-breakout), and two potentiometers. The game is controlled by the potentiometers and the score is displayed on the screen. The game is created with C++ and the Arduino IDE. The game is played by two players, each controlling a paddle. The goal is to hit the ball with the paddle and make the ball hit the opponent's wall. The first player to reach 7 points wins the game.
+This project is a simple pong game that is created with Arduino. The hardware consists of an Arduino Nano, an [Adafruit 3.5" 320x480 Color TFT Touchscreen Breakout](https://learn.adafruit.com/adafruit-3-5-color-320x480-tft-touchscreen-breakout), and two potentiometers. The game is controlled by the potentiometers and the score is displayed on the screen. The game is created with C++ and the Arduino IDE. The game is played by two players, each controlling a paddle. The goal is to hit the ball with the paddle and make the ball hit the opponent's wall. The first player to reach 7 points wins the game.
 
 This is a team project that I worked on with [Antonio Ruiz](https://github.com/antonioruiz2606) for the course [CS 335: Inside the Box: How Computers Work](https://people.cs.umass.edu/~weems/homepage/courses/cmpsci-335.html). The project was completed in December 2023.
 
 
-## :camera_flash: Gallary
+## :camera_flash: Gallery
 {% include gallery caption="The **Life Cycle** of the pong game..." %}
 
 ## :hammer_and_wrench: Hardware Setup

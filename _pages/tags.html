@@ -1,0 +1,19 @@
+---
+title: Posts by tag
+description: Every post on this site, grouped by tag.
+layout: page
+permalink: /tags/
+---
+{% capture names %}{% for tag in site.tags %}{{ tag[0] }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
+{% assign names = names | split: ',' | sort_natural %}
+<ul class="tag-index">
+  {% for name in names %}<li><a href="#{{ name | slugify }}">{{ name }}</a> {{ site.tags[name] | size }}</li>{% endfor %}
+</ul>
+<div class="tag-list">
+{% for name in names %}
+<section class="kv" id="{{ name | slugify }}">
+  <h2>{{ name }}</h2>
+  <div>{% for post in site.tags[name] %}<p><a href="{{ post.url }}">{{ post.title }}</a></p>{% endfor %}</div>
+</section>
+{% endfor %}
+</div>

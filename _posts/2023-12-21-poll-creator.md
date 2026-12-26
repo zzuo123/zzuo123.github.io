@@ -1,9 +1,8 @@
 ---
 title: 'Poll Creator Pro Max Ultra'
 date: 2023-12-21
+description: "My final project for a course on scalable web systems: a polling app split into microservices, built with Svelte, Express and MongoDB."
 toc: true
-toc_sticky: true
-toc_label: "Table of Contents"
 categories:
   - projects
 tags:
@@ -52,13 +51,13 @@ While there are *many* poll creator tools online, they either have a lot of ads,
 
 ### Schema/Diagram
 
-![Design Diagram](https://i.ibb.co/3SC17p2/20231207-220144.jpg)
+![Design Diagram](/assets/images/poll-creator/design-diagram.webp)
 
 ### Frontend (Svelte routing with parameters)
 
 The frontend is written in Svelte. It uses Svelte's slug feature to create a multi page app with url parameters. The way it works is that when creating the folder structure in the `src/routes` folder, if we create a folder whose name is the desired parameter wrapped in brackets (i.e. `[param]`), then Svelte will create a page that can be accessed at `/param`. For example, I want the search functionality to have a URL of `/search/:term`, so I created a `search` folder within the `src/routes` folder, and within that folder, I created a `[term]` folder with an `+page.svelte` file, which would be the default page for the search functionality.
 
-But here is comes the question: how do we access the `term` parameter? Well, we can use the `page` store. Here is some sample code for that:
+But here comes the question: how do we access the `term` parameter? Well, we can use the `page` store. Here is some sample code for that:
     
 ```html
 <script>
@@ -94,7 +93,7 @@ The database is a MongoDB database. It uses a single database, but as mentioned 
 
 ### Docker
 
-The frontend, backend, and database are all containerized using Docker. Each one of the services has their own `Dockerfile` which creates the image and properly configures the volume for syncing the logs from container to host. The containers are orchestrated using Docker Compose (`docker_compose.dev.yml`), which automatically creates a network for the containers to communicate with each other. The frontend is exposed to the host on port 3000, and the backends uses ports 4000-4004. 
+The frontend, backend, and database are all containerized using Docker. Each one of the services has their own `Dockerfile` which creates the image and properly configures the volume for syncing the logs from container to host. The containers are orchestrated using Docker Compose (`docker_compose.dev.yml`), which automatically creates a network for the containers to communicate with each other. The frontend is exposed to the host on port 3000, and the backends use ports 4000-4004. 
 
 
 ## :hammer_and_wrench: Technologies Used
