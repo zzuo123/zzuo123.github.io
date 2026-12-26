@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# GitHub Pages' version of Jekyll does not run on Ruby 4, so use Homebrew's ruby@3.4 when it is there.
+# The github-pages gem does not install on Ruby 4, so use Homebrew's ruby@3.4 when it is there.
 PATH="/opt/homebrew/opt/ruby@3.4/bin:$PATH"
 bundle check > /dev/null || bundle install
 bundle exec jekyll serve --livereload

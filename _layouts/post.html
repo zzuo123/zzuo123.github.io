@@ -14,7 +14,7 @@ layout: default
   <div class="kv">
     {% if page.toc %}{% include toc.html html=content %}{% endif %}
     <div class="prose">
-      {{ content | replace: '<img src=', '<img loading="lazy" src=' }}
+      {{ content }}
     </div>
   </div>
   <nav class="neighbors kv" aria-label="More posts">

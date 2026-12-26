@@ -52,7 +52,7 @@ It consists of the following components:
 
 Here are some screenshots of the project:
 
-{% include gallery id="gallery2" caption="2024-9-11 version of JellyRec (Click to enlarge)" %}
+{% include gallery id="gallery2" layout="half" caption="2024-9-11 version of JellyRec (Click to enlarge)" %}
 
 A user can login with their Jellyfin credentials, and the app will recommend movies based on their viewing history. The recommendation system is a simple collaborative filtering system that uses the MovieLens dataset.
 

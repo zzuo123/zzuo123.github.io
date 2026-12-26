@@ -15,5 +15,5 @@ order: 4
 On its own, gpt-4o-mini gets arithmetic on very large numbers wrong, so I gave it a calculator. I wrote a small server for the Model Context Protocol (MCP), a standard way to connect language models to outside tools, and then made it work in the OpenWebUI instance on my home server.
 
 - **Tool server:** a Python program built on the MCP SDK, with one tool to add and one to multiply.
-- **Agent:** a LangGraph loop in which gpt-4o-mini decides when to call the tools.
+- **Agent:** a LangGraph loop, adapted from code I found on GitHub, in which gpt-4o-mini decides when to call the tools.
 - **OpenWebUI:** mcpo, running in Docker, translates MCP into the OpenAPI format that OpenWebUI expects.

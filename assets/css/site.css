@@ -211,14 +211,15 @@ mark {
 .prose li + li { margin-top: 0.4rem; }
 .prose hr { margin-block: 2.5rem; border: 0; border-top: 1px solid var(--rule); }
 .prose img { display: block; border-radius: 4px; }
-.prose img.emoji { display: inline; width: 1.1em; height: 1.1em; vertical-align: -0.15em; }
+img.emoji { display: inline; width: 1.1em; height: 1.1em; vertical-align: -0.15em; }
 .prose img + em, .gallery figcaption { display: block; margin-top: 0.6rem; color: var(--soft); font: 400 0.92rem/1.45 var(--label); }
+.prose figure { margin-inline: 0; }
 .prose .project-image { width: 100%; }
 .prose iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
 .prose summary { font-family: var(--label); cursor: pointer; }
 .prose .notice { padding: 1.1rem 1.3rem; background: var(--panel); border-radius: 4px; }
 
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem; margin-inline: 0; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem; }
 .gallery.half { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gallery figcaption { grid-column: 1 / -1; margin-top: 0; }
 

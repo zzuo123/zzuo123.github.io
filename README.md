@@ -4,7 +4,7 @@ My personal site, built with Jekyll. GitHub Pages builds and publishes it from `
 
 ## Run it locally
 
-You need Ruby 3.4. The version of Jekyll that GitHub Pages uses does not run on Ruby 4 yet.
+You need Ruby 3.4. The `github-pages` gem does not install on Ruby 4 yet.
 
 ```bash
 brew install ruby@3.4
