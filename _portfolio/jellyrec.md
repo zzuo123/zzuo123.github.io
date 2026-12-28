@@ -1,25 +1,21 @@
 ---
-title: "JellyRec - Jellyfin Movie/Show Recommender"
-excerpt: "A movie recommendation system that suggests content based on your Jellyfin viewing history."
-header:
-  teaser: https://i.ibb.co/XWSGq3x/image.png
-tags:
-  - WebDev
-  - Docker
-  - Express
-  - Machine Learning
+title: JellyRec
+description: Movie recommendations based on the favorites in your own Jellyfin media server.
+thumbnail: /assets/images/jellyrec/recommendations.webp
+thumbnail_alt: JellyRec's recommendations tab, showing a row of movie posters
+period: Since July 2024
+context: Personal project
+stack: [Next.js, Flask, scikit-learn, Docker Compose]
+links:
+  - label: Write-up
+    url: /blog/jellyrec/
+  - label: Source code
+    url: https://github.com/zzuo123/jellyrec
+order: 1
 ---
 
-JellyRec is a self-hosted movie and TV show recommendation engine that integrates with Jellyfin. It analyzes your viewing history and favorites to suggest content you might enjoy from your existing media library.
+JellyRec is a web app you host next to your Jellyfin server. It reads the movies you've marked as favorites and recommends others you might like, including ones that aren't on your server yet.
 
-## Highlights
-
-- **Authentication**: Sign in with your existing Jellyfin credentials
-- **Recommendations**: Content-based filtering using your favorites and watch history
-- **Dockerized**: Easy deployment alongside your Jellyfin instance
-- **Stack**: Express backend, vanilla JS frontend, Docker Compose
-
-## Links
-
-- [Full Write-up](/blog/jellyrec/)
-- [GitHub Repository](https://github.com/zzuo123/jellyrec)
+- **Sign-in:** you use your existing Jellyfin account.
+- **Recommendations:** it uses item-based collaborative filtering. JellyRec compares movies by how MovieLens users rated them, then ranks the ones closest to your favorites.
+- **Setup:** Docker Compose starts the Next.js web app and the Flask recommendation service together.

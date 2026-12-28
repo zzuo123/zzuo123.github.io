@@ -1,4 +1,19 @@
 ---
-layout: home
-author_profile: true
+title: Blog
+description: Posts by George Zuo on AI engineering, self-hosting and side projects.
+layout: page
+redirect_from:
+  - /blog/page2/
+  - /posts/
+  - /categories/
 ---
+{% assign years = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+{% for year in years %}
+<section class="kv">
+  <h2>{{ year.name }}</h2>
+  <div>{% for post in year.items %}{% include post-row.html post=post %}{% endfor %}</div>
+</section>
+{% endfor %}
+<div class="kv">
+  <div class="more"><a href="/tags/">Browse posts by tag</a></div>
+</div>

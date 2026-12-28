@@ -1,9 +1,8 @@
 ---
 title: 'Securing Home Server with Nginx Proxy Manager, HTTPS, and Fail2Ban'
 date: 2024-7-19
+description: How I secured my home server with Nginx Proxy Manager, HTTPS and Fail2Ban after seeing port scans and injection attempts in its logs.
 toc: true
-toc_sticky: true
-toc_label: "Table of Contents"
 categories:
   - blog 
 tags:
@@ -18,7 +17,7 @@ tags:
 
 I have been running a home server for a while now, it currently hosts services like Jellyfin, QbitTorrent, and the Arr suite of software on Docker behind Nginx Proxy Manager. However, I have recently been running an open source intrusion detection system (IDS) called [maltrail](https://github.com/stamparm/maltrail), and it has been logging a lot of suspicious activity like port scans, injection, and RCE attempts. 
 
-![Maltrail Dashboard](https://i.ibb.co/rx3hk7V/maltrail.png)
+![Maltrail Dashboard](/assets/images/securing-server/maltrail.webp)
 *A screenshot of my Maltrail dashboard with IP addresses blurred out*
 
 To secure my data and services, I have decided to implement the following security measures:
@@ -29,7 +28,7 @@ To secure my data and services, I have decided to implement the following securi
 
 ## Nginx Proxy Manager :computer:
 
-I have already set this up in my previous [post](https://zzuo123.github.io/blog/gserve/), so I won't go into too much detail here. Essentially, Nginx Proxy Manager is a reverse proxy that I use to route traffic to the different services running in Docker containers using a single domain name. It has a nice web interface that makes it easy to manage and create new services. And if I put all the services as well as the Nginx Proxy Manager in a single docker-compose file, I can easily assign `<container name>:<port number>` in the Nginx Proxy Manager to route traffic to the correct service.
+I have already set this up in my previous [post](/blog/gserve/), so I won't go into too much detail here. Essentially, Nginx Proxy Manager is a reverse proxy that I use to route traffic to the different services running in Docker containers using a single domain name. It has a nice web interface that makes it easy to manage and create new services. And if I put all the services as well as the Nginx Proxy Manager in a single docker-compose file, I can easily assign `<container name>:<port number>` in the Nginx Proxy Manager to route traffic to the correct service.
 
 ## HTTPS :lock:
 
@@ -52,7 +51,7 @@ To set up Fail2Ban, I first install it using `sudo apt install fail2ban`. Then I
 failregex = .*\[warn\]\[(API|Auth)\]\: Failed (sign-in|login) attempt.*"ip":"<HOST>"
 ```
 
-Notice that this is a little different from the official guide from Jellyseerr/Overseerr, because I notices in the logs that failed login attempts using Jellyfin credentials has API instead of Auth warnings, and the lingo is a little different. 
+Notice that this is a little different from the official guide from Jellyseerr/Overseerr, because I noticed in the logs that failed login attempts using Jellyfin credentials has API instead of Auth warnings, and the lingo is a little different. 
 
 Then I create a new jail file in `/etc/fail2ban/jail.d/overseerr.conf` with the following content:
 
@@ -71,7 +70,7 @@ logpath = <path to Jellyseerr config>/logs/overseerr.log
 action = iptables-allports[name=overseerr, chain=DOCKER-USER]
 ```
 
-Notice that the `chain` is set to `DOCKER-USER` because I am running Jellyseeer in a Docker container and this adds the IP address to ban to the DOCKER-USER chain in iptables. The bantime is set to 86400 seconds (24 hours) and the findtime is set to 43200 seconds (12 hours). This means that if an IP address fails to log in 3 times within 12 hours, it will be banned for 24 hours.
+Notice that the `chain` is set to `DOCKER-USER` because I am running Jellyseerr in a Docker container and this adds the IP address to ban to the DOCKER-USER chain in iptables. The bantime is set to 86400 seconds (24 hours) and the findtime is set to 43200 seconds (12 hours). This means that if an IP address fails to log in 3 times within 12 hours, it will be banned for 24 hours.
 
 Then I restart Fail2Ban using `sudo systemctl restart fail2ban`, and check the status using `sudo fail2ban-client status overseerr`. If everything is set up correctly, you should see something like this:
 

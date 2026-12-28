@@ -1,0 +1,10 @@
+---
+title: Projects
+description: JellyRec, Search R2, MindSLM and other projects by George Zuo.
+layout: page
+permalink: /portfolio/
+---
+{% assign projects = site.portfolio | sort: 'order' %}
+<div class="project-list">
+  {% for project in projects %}{% include project-row.html project=project heading='h2' %}{% endfor %}
+</div>

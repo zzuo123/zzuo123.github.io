@@ -1,0 +1,51 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="greeting">
+    <img src="/assets/images/portrait.webp" width="104" height="104" alt="Portrait of George Zuo">
+    <h1>Hi, I’m George.</h1>
+  </div>
+  <div class="source">
+    <p>I’m a <mark data-f="role">founding data platform engineer</mark> at <mark data-f="company"><a href="https://www.mavenbio.com/">Maven Bio</a></mark>, a biopharma business intelligence platform. I build <mark data-f="builds">AI agents</mark> that research unstructured data from many sources and turn it into structured records that people and other agents can query. I studied <mark data-f="studied">computer science at UMass Amherst</mark>, for both my bachelor’s and master’s, and I’m based in <mark data-f="city">Boston</mark>.</p>
+    <p class="contact"><a href="{{ site.data.links.Email }}">Email me</a>, or find me on <a href="{{ site.data.links.GitHub }}">GitHub</a> and <a href="{{ site.data.links.LinkedIn }}">LinkedIn</a>.</p>
+  </div>
+  <figure class="record">
+    <dl>
+      <div data-f="role"><dt>Role</dt><dd>Founding data platform engineer</dd></div>
+      <div data-f="company"><dt>Company</dt><dd>Maven Bio</dd></div>
+      <div data-f="builds"><dt>Builds</dt><dd>AI agents</dd></div>
+      <div data-f="studied"><dt>Studied</dt><dd>Computer science, BS and MS, UMass Amherst</dd></div>
+      <div data-f="city"><dt>Based in</dt><dd>Boston</dd></div>
+    </dl>
+    <figcaption>The same paragraph, as structured data.</figcaption>
+  </figure>
+</section>
+
+<section class="kv">
+  <h2>Latest posts</h2>
+  <div>
+    {% for post in site.posts limit: 3 %}{% include post-row.html post=post %}{% endfor %}
+    <p class="more"><a href="/blog/">All {{ site.posts | size }} posts</a></p>
+  </div>
+</section>
+
+<section class="kv">
+  <h2>Projects</h2>
+  <div>
+    {% assign projects = site.portfolio | sort: 'order' %}
+    {% for project in projects limit: 4 %}{% include project-row.html project=project %}{% endfor %}
+    <p class="more"><a href="/portfolio/">All {{ projects | size }} projects</a></p>
+  </div>
+</section>
+
+<section class="kv">
+  <h2>Outside work</h2>
+  <div class="outside">
+    <p>I like to work out, cook, hike and binge-watch TV shows. I also run a home server on a laptop with a broken screen.</p>
+    <figure>
+      <img src="/assets/images/skiing.webp" width="720" height="960" alt="George on skis in front of a chairlift, wearing a helmet and goggles" loading="lazy">
+      <figcaption>On skis in 2019.</figcaption>
+    </figure>
+  </div>
+</section>

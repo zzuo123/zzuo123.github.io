@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" href="/assets/icons/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&amp;display=swap">
+  <link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%s' }}">
+  {% if jekyll.environment == 'production' %}{% include analytics.html %}{% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head wrap">
+    <a class="brand" href="/"><img src="/assets/icons/favicon.ico" width="28" height="28" alt="">George Zuo</a>
+    <nav aria-label="Main">
+      <a href="/blog/"{% if page.layout == 'post' or page.url == '/blog/' %} aria-current="true"{% endif %}>Blog</a>
+      <a href="/portfolio/"{% if page.url contains '/portfolio/' %} aria-current="true"{% endif %}>Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    {{ content }}
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>George Zuo, {{ site.time | date: '%Y' }}</p>
+      <ul>
+        {% for link in site.data.links %}<li><a href="{{ link[1] }}" rel="me">{{ link[0] }}</a></li>{% endfor %}
+        <li><a href="/feed.xml">RSS</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<article class="post-row">
+  <h3><a href="{{ include.post.url }}">{{ include.post.title }}</a></h3>
+  <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%b %-d, %Y' }}</time>
+  <p>{{ include.post.description | smartify }}</p>
+</article>

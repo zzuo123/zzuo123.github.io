@@ -1,154 +1,57 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely edit after that. If you find
-# yourself editing this file very often, consider using Jekyll's data files
-# feature for the data you need to update frequently.
-#
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# 'bundle exec jekyll serve'. If you change this file, please restart the server process.
-
-# Site settings
-# These are used to personalize your new site. If you look in the HTML files,
-# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
-# You can create any custom variable you would like, and they will be accessible
-# in the templates via {{ site.myvariable }}.
 title: George Zuo
-subtitle: >-
-  Founding Data Platform Engineer @ Maven Bio
-email: georgezuo888@gmail.com
-description: >- # this means to ignore newlines until "baseurl:"
-  Zhiyang (George) Zuo's Personal Website, Portfolio, and Blog
-url: "https://zzuo123.github.io" # the base hostname & protocol for your site
-baseurl: "" # the subpath of your site, e.g. /blog
-repository: "zzuo123/zzuo123.github.io" # the GitHub repository hosting your site
-teaser: "/assets/images/bio-photo.jpg" # Used to generate absolute URL to image on homepage.
-logo: "/assets/icons/favicon.ico"
-# twitter_username: username
-github_username: zzuo123
-minimal_mistakes_skin: dark
-search: true
-breadcrumbs: true
-words_per_minute: 183 # average readers can read 183 words per minute
-
-# Build settings
-markdown: kramdown
-remote_theme: mmistakes/minimal-mistakes
-# Outputting
-permalink: /:categories/:title/
-paginate: 5 # amount of posts to show
-paginate_path: /blog/page:num
+tagline: Founding data platform engineer at Maven Bio
+description: >-
+  I'm George Zuo, a founding data platform engineer at Maven Bio. I build AI agents that turn
+  unstructured data into structured records that people and other agents can query.
+url: https://gzuo.me
+baseurl: "" # must stay: without it, GitHub's metadata plugin guesses a wrong path
+repository: zzuo123/zzuo123.github.io
+theme: null # stops GitHub Pages from adding its default theme
 timezone: America/New_York
+
+author:
+  name: George Zuo
+
+permalink: /:categories/:title/
 
 collections:
   portfolio:
     output: true
     permalink: /:collection/:path/
 
-include:
-  - _pages
-
-# Exclude from processing.
-# The following items will not be processed, by default. Create a custom list
-# to override the default setting.
-# exclude:
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
-
-# Plugins (previously gems:)
-plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
-  - jekyll-include-cache
-
-
-author:
-  name    : "George Zuo"
-  avatar  : "/assets/images/bio-photo.jpg"
-  bio     : "Founding Data Platform Engineer @ Maven Bio"
-  location: "Boston, MA"
-  links:
-    - label: "Website"
-      icon: "fas fa-fw fa-link"
-      url: "https://zzuo123.github.io/legacy-site"
-    # - label: "Twitter"
-    #   icon: "fab fa-fw fa-twitter-square"
-    #   url: "https://twitter.com/"
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/zzuo123"
-    - label: "Linkedin"
-      icon: "fab fa-fw fa-linkedin"
-      url: "https://www.linkedin.com/in/zhiyangzuo/"
-    - label: "YouTube"
-      icon: "fab fa-fw fa-youtube-square"
-      url: "https://www.youtube.com/@georgezuo4620"
-    - label: "Instagram"
-      icon: "fab fa-fw fa-instagram"
-      url: "https://instagram.com/george.zuo01"
-    - label: "Email"
-      icon: "fas fa-fw fa-envelope-square"
-      url: "mailto:georgezuo888@gmail.com"
-    - label: "Resume"
-      icon: "fas fa-fw fa-file"
-      url: "/assets/files/resume.pdf"
-
-footer:
-  links:
-    # - label: "Twitter"
-    #   icon: "fab fa-fw fa-twitter-square"
-    #   url: "https://twitter.com/"
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/zzuo123"
-    - label: "Linkedin"
-      icon: "fab fa-fw fa-linkedin"
-      url: "https://www.linkedin.com/in/zhiyangzuo/"
-    - label: "Email"
-      icon: "fas fa-fw fa-envelope-square"
-      url: "mailto:georgezuo888@gmail.com"
-
 defaults:
-  # _posts
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/images/social-card.png
+        width: 1200
+        height: 630
+        alt: George Zuo, founding data platform engineer at Maven Bio
   - scope:
       path: ""
       type: posts
     values:
-      layout: single
-      author_profile: true
-      read_time: true
-      comments: true
-      share: true
-      related: true
-      show_date: true
-      date_format: "%Y-%m-%d"
-  # _pages
+      layout: post
   - scope:
-      path: "_pages"
-      type: pages
-    values:
-      layout: single
-      author_profile: true
-  # _portfolio
-  - scope:
-      path: "_portfolio"
+      path: ""
       type: portfolio
     values:
-      layout: single
-      author_profile: true
-      share: true
+      layout: project
 
-category_archive:
-  type: liquid
-  path: /categories/
-tag_archive:
-  type: liquid
-  path: /tags/
+include:
+  - _pages
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - start
+  - vendor
+
+plugins:
+  - jekyll-feed
+  - jekyll-redirect-from
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jemoji

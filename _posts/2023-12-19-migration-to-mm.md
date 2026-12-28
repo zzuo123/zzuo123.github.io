@@ -1,9 +1,7 @@
 ---
 title: 'Migrating to Minimal Mistakes'
 date: 2023-12-19
-toc: true
-toc_sticky: true
-toc_label: "Table of Contents"
+description: Why I moved this site from AcademicPages to the Minimal Mistakes theme.
 categories:
   - blog
 tags:

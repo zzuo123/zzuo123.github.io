@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A therapist's response and the model's response, with the wording they share highlighted in both">
+  <style>
+    .ground { fill: #e6f6e8 } .sheet { fill: #fff } .line { fill: #c9d4e3 } .a { fill: #ffb6a7 } .b { fill: #ffd84a } .d { fill: #8fd2ff } .word { fill: #1a2540; font: 600 25px "Public Sans", "Helvetica Neue", Arial, sans-serif }
+    @media (prefers-color-scheme: dark) { .ground { fill: #1f4438 } .sheet { fill: #2d5648 } .line { fill: #54796b } .a { fill: #d97b68 } .b { fill: #d9b32e } .d { fill: #58a9dd } .word { fill: #e9eef8 } }
+  </style>
+  <rect class="ground" width="640" height="400"/>
+  <rect class="sheet" x="40" y="56" width="260" height="256" rx="6"/>
+  <rect class="sheet" x="340" y="56" width="260" height="256" rx="6"/>
+  <g class="line">
+    <rect x="64" y="86" width="212" height="14"/><rect x="64" y="118" width="190" height="14"/><rect x="64" y="150" width="212" height="14"/><rect x="64" y="182" width="164" height="14"/><rect x="64" y="214" width="212" height="14"/><rect x="64" y="246" width="118" height="14"/>
+    <rect x="364" y="86" width="200" height="14"/><rect x="364" y="118" width="212" height="14"/><rect x="364" y="150" width="176" height="14"/><rect x="364" y="182" width="212" height="14"/><rect x="364" y="214" width="148" height="14"/>
+  </g>
+  <rect class="a" x="64" y="84" width="104" height="18"/><rect class="a" x="396" y="84" width="104" height="18"/>
+  <rect class="b" x="130" y="148" width="146" height="18"/><rect class="b" x="364" y="116" width="146" height="18"/>
+  <rect class="d" x="92" y="212" width="122" height="18"/><rect class="d" x="454" y="180" width="122" height="18"/>
+  <g class="word" text-anchor="middle"><text x="170" y="354">Therapist</text><text x="470" y="354">MindSLM</text></g>
+</svg>

@@ -1,9 +1,8 @@
 ---
 title: 'My experience with MCP and OpenWebUI'
 date: 2025-6-12
+description: Building a small MCP tool server in Python, calling it from a LangGraph agent, and getting it to work inside self-hosted OpenWebUI.
 toc: true
-toc_sticky: true
-toc_label: "Table of Contents"
 categories:
   - blog 
 tags:
@@ -15,12 +14,12 @@ tags:
 
 ## Introduction/Background
 
-[OpenWebUI](https://github.com/open-webui/open-webui) is an open-source self-hosted AI interface that provides a user-friendly web interface for Ollama and OpenAI-Compatible APIs. It also support advance features such as RAG and tool usage (which is what this post is going to be about). I have been self-hosting OpenWebUI for about a year now, it serves as a cost-effective way for me to explore the various models from OpenAI. Check out [this post](https://zzuo123.github.io/blog/gserve/) if you want to learn more about my self-hosting experience.
+[OpenWebUI](https://github.com/open-webui/open-webui) is an open-source self-hosted AI interface that provides a user-friendly web interface for Ollama and OpenAI-Compatible APIs. It also supports advanced features such as RAG and tool usage (which is what this post is going to be about). I have been self-hosting OpenWebUI for about a year now, it serves as a cost-effective way for me to explore the various models from OpenAI. Check out [this post](/blog/gserve/) if you want to learn more about my self-hosting experience.
 
-![OpenWebUI Home Page](https://i.ibb.co/DgYn8p1x/openwebui.png)
+![OpenWebUI Home Page](/assets/images/mcp-openwebui/openwebui-home.webp)
 *OpenWebUI Home Page*
 
-Anyway, I have been wanting to explore [MCP](https://modelcontextprotocol.io/introduction) for a while now. It's a framework to standardize how LLM models integrate and share data with external tools/components, essentially serving as a bridge between LLM's parametric knowledge and the outside world. My first exposure to MCP was from tech influencers like [John Capobianco](https://www.youtube.com/@johncapobianco2527) and [Laurie Kirk](https://www.youtube.com/@lauriewired) who posted numerous videos on YouTube applying this amazing framework to assist in areas such as Network Engineering and Reverse Engineering, and I recommend you to check out their videos. After my master's graduation from UMass Amherst in May this year, I finally have some time to check out this latest technology.
+Anyway, I have been wanting to explore [MCP](https://modelcontextprotocol.io/introduction) for a while now. It's a framework to standardize how LLM models integrate and share data with external tools/components, essentially serving as a bridge between LLM's parametric knowledge and the outside world. My first exposure to MCP was from tech influencers like [John Capobianco](https://www.youtube.com/@johncapobianco2527) and [Laurie Kirk](https://www.youtube.com/@lauriewired) who posted numerous videos on YouTube applying this amazing framework to assist in areas such as Network Engineering and Reverse Engineering, and I recommend checking out their videos. After my master's graduation from UMass Amherst in May this year, I finally have some time to check out this latest technology.
 
 ## First MCP Server
 
@@ -107,23 +106,23 @@ uv add "mcp[cli]" "langgraph" "dotenv" "pprint" "asyncio" "langchain" "langchain
 uv run python client.py
 ```
 
-Here is how the output looks like:
+Here is what the output looks like:
 
-![MCP Client output with calculated result](https://i.ibb.co/WN2G1PHJ/image.png)
+![MCP Client output with calculated result](/assets/images/mcp-openwebui/client-output.webp)
 *MCP Client Output*
 
-As we can see, with the help of two tool calls to "add" and "multiply", gpt-4o-mini was able to successfully calculate the correct answer to `(12345432+4321432154)x123`, which is `533054643078`. gpt-4o-mini on its own simply cannot handle calculating number this big, as we can see from the screenshot below.
+As we can see, with the help of two tool calls to "add" and "multiply", gpt-4o-mini was able to successfully calculate the correct answer to `(12345432+4321432154)x123`, which is `533054643078`. gpt-4o-mini on its own simply cannot handle calculating numbers this big, as we can see from the screenshot below.
 
-![vanilla gpt-4o-mini calculated output](https://i.ibb.co/R44bjsMQ/image.png)
+![vanilla gpt-4o-mini calculated output](/assets/images/mcp-openwebui/without-tools.webp)
 *Vanilla GPT-4o-mini output*
 
 However, having to pop open the terminal, edit the python program and change the model prompt to use this MCP tool is just way too inconvenient. That's why I decided to integrate this MCP tool into OpenWebUI.
 
 ## Integrating MCP tool into OpenWebUI
 
-This part is such as roller coaster ride, so brace yourself for some hardcore debugging and network engineering.
+This part is such a roller coaster ride, so brace yourself for some hardcore debugging and network engineering.
 
-To connect OpenAI models in OpenWebUI to MCP servers, we would need an adapter to translate the MCP protocol to be OpenAPI compatible. This process also hide the primitive `stdio` connection with MCP server inside a more standardized `http` connection. Luckily, there is already a tool available called [mcpo](https://github.com/open-webui/mcpo) that is also recommended by the OpenWebUI team. Since I am running my self-hosted services as docker containers, I plan to continue this tradition and run mcpo in a docker container. To do that, I added the following line to the end of my docker compose file:
+To connect OpenAI models in OpenWebUI to MCP servers, we would need an adapter to translate the MCP protocol to be OpenAPI compatible. This process also hides the primitive `stdio` connection with MCP server inside a more standardized `http` connection. Luckily, there is already a tool available called [mcpo](https://github.com/open-webui/mcpo) that is also recommended by the OpenWebUI team. Since I am running my self-hosted services as docker containers, I plan to continue this tradition and run mcpo in a docker container. To do that, I added the following lines to the end of my docker compose file:
 
 ```docker
 mcpo:
@@ -174,7 +173,7 @@ if __name__ == "__main__":
     mcp.run(transport="stdio")
 ```
 
-Assuming `uv` and all the necessary packages are install, this should be good enough. Then, I ran `docker compose up -d` to spin up all the docker containers, then tested the server using curl. Sure enough, it worked:
+Assuming `uv` and all the necessary packages are installed, this should be good enough. Then, I ran `docker compose up -d` to spin up all the docker containers, then tested the server using curl. Sure enough, it worked:
 
 ```bash
 $ curl localhost:8000
@@ -184,18 +183,18 @@ $ curl localhost:8000/openapi.json
 {"openapi":"3.1.0","info":{"title":"MCP OpenAPI Proxy","description":"Automatically generated API from MCP Tool Schemas\n\n- **available tools**：\n    - [mcp_test](/mcp_test/docs)","version":"1.0"},"paths":{}}
 ```
 
-However, when I went to OpenWebUI and tried adding `mcpo:8000`(mcpo docker container IP), or `xxx.xx.xx.xx:8000` (server's IP), or `0.0.0.0:8000` (all interfaces) to the tool tab, none of them connects. This didn't make any sense, as the mcpo adapter is clearly up and running, and is accessible from the server host. As a last resort, I decided to expose the mcpo http server to the outside internet through Nginx Reverse Proxy and access it via a subdomain of my public domain. Sure enough it worked.
+However, when I went to OpenWebUI and tried adding `mcpo:8000`(mcpo docker container IP), or `xxx.xx.xx.xx:8000` (server's IP), or `0.0.0.0:8000` (all interfaces) to the tool tab, none of them connected. This didn't make any sense, as the mcpo adapter is clearly up and running, and is accessible from the server host. As a last resort, I decided to expose the mcpo http server to the outside internet through Nginx Reverse Proxy and access it via a subdomain of my public domain. Sure enough it worked.
 
-![MCP Tools inside of OpenWebUI](https://i.ibb.co/qYKjVXxD/Screenshot-20250612-144805.png)
+![MCP Tools inside of OpenWebUI](/assets/images/mcp-openwebui/tools-listed.webp)
 *MCP Tools inside of OpenWebUI*
 
-However, for some reason the tools aren't being used by the model at all. Even though the tools shows up as available in the UI, gpt-4.1-mini simply refuse to use them and instead always rely on parametric knowledge. When asked about it, it simply says no tools are available. This is unacceptable! After countless hours of debugging and browsing through OpenWebUI's GitHub Issues (for some reasons the devs seems passive agressive in some replies, which I kind of get, but please be nice sometimes, we are all just trying to learn), I finally found a solution, which is switching to `native` tool calls from `default` in the conversation setting. Once I changed that setting, gpt-4.1-mini finally has access to the tools and is making tool calls.
+However, for some reason the tools aren't being used by the model at all. Even though the tools show up as available in the UI, gpt-4.1-mini simply refuses to use them and instead always relies on parametric knowledge. When asked about it, it simply says no tools are available. This is unacceptable! After countless hours of debugging and browsing through OpenWebUI's GitHub Issues (for some reason the devs seem passive aggressive in some replies, which I kind of get, but please be nice sometimes, we are all just trying to learn), I finally found a solution, which is switching to `native` tool calls from `default` in the conversation setting. Once I changed that setting, gpt-4.1-mini finally has access to the tools and is making tool calls.
 
-![MCP Tool in action in OpenWebUI](https://i.ibb.co/HDHG0M8m/image.png)
+![MCP Tool in action in OpenWebUI](/assets/images/mcp-openwebui/tool-in-action.webp)
 *MCP Tool in action in OpenWebUI using GPT-4.1-mini*
 
-As some of you have already noticed, it seems like currently ReAct like interleaved reasoning/thinking and tool usage isn't currently supported in OpenWebUI (or it could be a configuration issue). So for now, I will be defaulting to testing ReAct functionality using the python script in the previous section using LangGraph. But hopefully one day this feature will be added and I can use it in OpenWebUI. 
+As some of you have already noticed, it seems like ReAct-like interleaved reasoning/thinking and tool usage isn't currently supported in OpenWebUI (or it could be a configuration issue). So for now, I will be defaulting to testing ReAct functionality using the python script in the previous section using LangGraph. But hopefully one day this feature will be added and I can use it in OpenWebUI. 
 
 ## Conclusion
 
-This has been a fun learning experience for me. I learned a ton about the MCP protocol, OpenAPI tools protocol, as well as network debugging. Hopefully is fun for you to read and you learn something too! :smile:
+This has been a fun learning experience for me. I learned a ton about the MCP protocol, OpenAPI tools protocol, as well as network debugging. Hopefully it was fun for you to read and you learned something too! :smile:

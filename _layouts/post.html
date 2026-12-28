@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% assign minutes = content | strip_html | number_of_words | divided_by: 183 | at_least: 1 %}
+<article>
+  <header class="post-head">
+    <h1>{{ page.title }}</h1>
+    <p class="meta">
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+      <span>{{ minutes }} min read</span>
+      <span class="tags">{% for tag in page.tags %}<a href="/tags/#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</span>
+    </p>
+  </header>
+  <div class="kv">
+    {% if page.toc %}{% include toc.html html=content %}{% endif %}
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+  <nav class="neighbors kv" aria-label="More posts">
+    <h2>More posts</h2>
+    <div>
+      {% if page.next %}{% include post-row.html post=page.next %}{% endif %}
+      {% if page.previous %}{% include post-row.html post=page.previous %}{% endif %}
+    </div>
+  </nav>
+</article>

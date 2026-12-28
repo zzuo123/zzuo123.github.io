@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A long search result, the relevant passages pulled out of it, and the answer they lead to">
+  <style>
+    .ground { fill: #e3f3ff } .sheet { fill: #fff } .line { fill: #c9d4e3 } .kept { fill: #ffd84a } .answer { fill: #1a2540 } .path { stroke: #1a2540 } .word { fill: #1a2540; font: 600 25px "Public Sans", "Helvetica Neue", Arial, sans-serif }
+    @media (prefers-color-scheme: dark) { .ground { fill: #1d3557 } .sheet { fill: #2b3c63 } .line { fill: #4d6087 } .kept { fill: #d9b32e } .answer { fill: #e9eef8 } .path { stroke: #e9eef8 } .word { fill: #e9eef8 } }
+  </style>
+  <rect class="ground" width="640" height="400"/>
+  <rect class="sheet" x="40" y="56" width="176" height="256" rx="6"/>
+  <g class="line">
+    <rect x="60" y="78" width="136" height="12"/><rect x="60" y="102" width="118" height="12"/><rect x="60" y="126" width="136" height="12"/><rect x="60" y="150" width="136" height="12"/><rect x="60" y="174" width="96" height="12"/><rect x="60" y="198" width="136" height="12"/><rect x="60" y="222" width="126" height="12"/><rect x="60" y="246" width="136" height="12"/><rect x="60" y="270" width="80" height="12"/>
+  </g>
+  <g class="kept"><rect x="96" y="124" width="100" height="16"/><rect x="60" y="148" width="58" height="16"/><rect x="82" y="220" width="104" height="16"/></g>
+  <g class="path" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M232 184h36m-12-11 12 11-12 11"/><path d="M438 184h36m-12-11 12 11-12 11"/></g>
+  <rect class="sheet" x="284" y="132" width="138" height="104" rx="6"/>
+  <g class="kept"><rect x="302" y="152" width="100" height="16"/><rect x="302" y="176" width="58" height="16"/><rect x="302" y="200" width="104" height="16"/></g>
+  <rect class="answer" x="490" y="160" width="110" height="48" rx="6"/>
+  <g class="word" text-anchor="middle"><text x="128" y="354">Search result</text><text x="353" y="354">Extracted</text><text x="545" y="354">Answer</text></g>
+</svg>

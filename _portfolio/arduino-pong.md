@@ -1,24 +1,19 @@
 ---
-title: "Arduino Pong"
-excerpt: "A hardware Pong game built with Arduino, LED matrix, and potentiometer controllers."
-header:
-  teaser: https://i.ibb.co/HHxYXcS/one.jpg
-tags:
-  - Arduino
-  - Embedded Systems
-  - C++
-  - Hardware
+title: Arduino Pong
+description: Two-player Pong on an Arduino Nano, with a small color screen and a potentiometer for each paddle.
+thumbnail: /assets/images/arduino-pong/board.webp
+thumbnail_alt: The Pong circuit on a breadboard, with two blue knobs and a small screen showing the game
+period: December 2023
+context: "CS 335: Inside the Box: How Computers Work, UMass Amherst"
+stack: [C++, Arduino Nano, Adafruit TFT display]
+links:
+  - label: Write-up
+    url: /projects/arduino-pong/
+order: 6
 ---
 
-A classic Pong game implemented on an Arduino with an 8x8 LED matrix display and potentiometer-based paddle controllers. Built as a team project for CS 335: Inside the Box: How Computers Work at UMass Amherst.
+[Antonio Ruiz](https://github.com/antonioruiz2606) and I built this as a course project. Each player turns a potentiometer to move a paddle, and the first to 7 points wins.
 
-## Highlights
-
-- **Display**: 8x8 LED matrix driven via shift registers
-- **Controls**: Two potentiometers for paddle movement
-- **Scoring**: LED-based score display between rounds
-- **Hardware**: Custom breadboard circuit with Arduino Uno
-
-## Links
-
-- [Full Write-up](/projects/arduino-pong/)
+- **Display:** an Adafruit 3.5-inch 320x480 color TFT touchscreen, driven over SPI.
+- **Hard part:** wiping the whole screen limited us to about one frame every three seconds, so the game repaints only the ball and the paddles.
+- **Scoring:** the score appears on the screen after each point.
