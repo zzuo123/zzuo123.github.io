@@ -185,7 +185,7 @@ $ curl localhost:8000/openapi.json
 
 However, when I went to OpenWebUI and tried adding `mcpo:8000`(mcpo docker container IP), or `xxx.xx.xx.xx:8000` (server's IP), or `0.0.0.0:8000` (all interfaces) to the tool tab, none of them connected. This didn't make any sense, as the mcpo adapter is clearly up and running, and is accessible from the server host. As a last resort, I decided to expose the mcpo http server to the outside internet through Nginx Reverse Proxy and access it via a subdomain of my public domain. Sure enough it worked.
 
-![MCP Tools inside of OpenWebUI](/assets/images/mcp-openwebui/tools-listed.webp)
+![MCP Tools inside of OpenWebUI](/assets/images/mcp-openwebui/math-tools.webp)
 *MCP Tools inside of OpenWebUI*
 
 However, for some reason the tools aren't being used by the model at all. Even though the tools show up as available in the UI, gpt-4.1-mini simply refuses to use them and instead always relies on parametric knowledge. When asked about it, it simply says no tools are available. This is unacceptable! After countless hours of debugging and browsing through OpenWebUI's GitHub Issues (for some reason the devs seem passive aggressive in some replies, which I kind of get, but please be nice sometimes, we are all just trying to learn), I finally found a solution, which is switching to `native` tool calls from `default` in the conversation setting. Once I changed that setting, gpt-4.1-mini finally has access to the tools and is making tool calls.

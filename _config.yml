@@ -24,7 +24,7 @@ defaults:
       path: ""
     values:
       image:
-        path: /assets/images/social-card.png
+        path: /assets/images/link-preview.png
         width: 1200
         height: 630
         alt: George Zuo, founding data platform engineer at Maven Bio
