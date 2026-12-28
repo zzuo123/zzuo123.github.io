@@ -1,6 +1,7 @@
 ---
 title: 'The Cost of Cheap Ideas'
 date: 2026-5-18
+on_home: false
 description: "Generating an idea costs me almost nothing now. Deciding whether it's any good is the same job it always was."
 categories:
   - blog

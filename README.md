@@ -30,6 +30,8 @@ toc: true # leave out for short posts
 
 Put images in `assets/images/some-title/`. A line of `*italic text*` right under an image becomes its caption.
 
+The home page shows the three newest posts. To keep one off it, add `on_home: false`.
+
 ## Add a project
 
 Copy a file in `_portfolio/` and change its fields. `order` sets its position, and the home page shows the first four.

@@ -23,9 +23,10 @@ layout: default
 </section>
 
 <section class="kv">
-  <h2>Latest posts</h2>
+  <h2>Selected posts</h2>
   <div>
-    {% for post in site.posts limit: 3 %}{% include post-row.html post=post %}{% endfor %}
+    {% assign selected = site.posts | where_exp: 'post', 'post.on_home != false' %}
+    {% for post in selected limit: 3 %}{% include post-row.html post=post %}{% endfor %}
     <p class="more"><a href="/blog/">All {{ site.posts | size }} posts</a></p>
   </div>
 </section>
